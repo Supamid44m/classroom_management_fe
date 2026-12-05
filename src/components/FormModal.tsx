@@ -59,7 +59,7 @@ export default function FormModal<V extends object>({
       onOk={handleOk}
       onCancel={onClose}
     >
-      <Form<V> form={form} layout="vertical" initialValues={initialValues as never} style={{ marginTop: 16 }}>
+      <Form<V> form={form} preserve={false} layout="vertical" initialValues={initialValues as never} style={{ marginTop: 16 }}>
         {children}
       </Form>
     </Modal>
