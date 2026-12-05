@@ -34,11 +34,11 @@ export default function TableActions({
         onConfirm={handleDelete}
       >
         <Button size="small" danger>
-          Delete
+          นำออก
         </Button>
       </Popconfirm>
       <Button size="small" onClick={onEdit}>
-        Edit
+        แก้ไข
       </Button>
     </Space>
   );
