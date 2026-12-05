@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Form, Input, InputNumber, Select } from "antd";
 import { getGradeLevels, getTeachers, toGradeLevelOptions, toSelectOptions } from "../../api/masterDataApi";
+import type { Option } from "../../types/option";
 
 export interface ClassroomFormValues {
   roomNumber: number;
@@ -13,10 +14,9 @@ export interface ClassroomFormValues {
 const required = [{ required: true, message: "กรุณากรอกข้อมูล" }];
 
 export default function ClassroomFormFields() {
-  const [teachers, setTeachers] = useState<{ value: number; label: string }[]>([]);
-  const [gradeLevels, setGradeLevels] = useState<{ value: number; label: string }[]>([]);
+  const [teachers, setTeachers] = useState<Option[]>([]);
+  const [gradeLevels, setGradeLevels] = useState<Option[]>([]);
   const [loading, setLoading] = useState(true);
-
 
   useEffect(() => {
     let cancelled = false;

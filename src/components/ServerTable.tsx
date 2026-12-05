@@ -51,7 +51,7 @@ export default function ServerTable<T extends object>({
       try {
         const res = await fetcher({ ...query, filters });
         if (cancelled) return;
-        
+
         // ลบแถวสุดท้ายของหน้า -> ย้อนไปหน้าสุดท้ายที่ยังมีข้อมูล
         if (res.data.length === 0 && res.meta.total > 0 && query.page > 1) {
           const lastPage = Math.max(1, Math.ceil(res.meta.total / query.limit));
@@ -72,8 +72,6 @@ export default function ServerTable<T extends object>({
     return () => {
       cancelled = true;
     };
-
-
   }, [key]);
 
   return (

@@ -8,5 +8,4 @@ const axiosInstance = axios.create({
   headers: { "X-Custom-Header": "classroom" },
 });
 
-
 export default axiosInstance;

@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Alert, Button, List, Modal, Popconfirm, Select, Space, message } from "antd";
-import { isAxiosError } from "axios";
 import {
   addStudentToClassroom,
   getAvailableStudents,
@@ -9,6 +8,8 @@ import {
 } from "../api/classroomApi";
 import { toSelectOptions } from "../api/masterDataApi";
 import type { Classroom, ClassroomStudents } from "../types/classroom";
+import type { Option } from "../types/option";
+import { errorDetail } from "../utils/errorDetail";
 
 interface Props {
   classroom: Classroom | null;
@@ -18,7 +19,7 @@ interface Props {
 interface Result {
   classroomId: number;
   students: ClassroomStudents["students"];
-  available: { value: number; label: string }[];
+  available: Option[];
   error: string | null;
 }
 
@@ -69,8 +70,7 @@ export default function ClassroomStudentsModal({ classroom, onClose }: Props) {
       setReloadToken((t) => t + 1);
     } catch (e) {
       console.error("Add student failed:", e);
-      const detail = isAxiosError(e) ? e.response?.data?.message : undefined;
-      message.error(`เพิ่มนักเรียนไม่สำเร็จ${detail ? `: ${[detail].flat().join(", ")}` : ""}`);
+      message.error(`เพิ่มนักเรียนไม่สำเร็จ${errorDetail(e)}`);
     } finally {
       setAdding(false);
     }
@@ -84,8 +84,7 @@ export default function ClassroomStudentsModal({ classroom, onClose }: Props) {
       setReloadToken((t) => t + 1);
     } catch (e) {
       console.error("Remove student failed:", e);
-      const detail = isAxiosError(e) ? e.response?.data?.message : undefined;
-      message.error(`นำนักเรียนออกไม่สำเร็จ${detail ? `: ${[detail].flat().join(", ")}` : ""}`);
+      message.error(`นำนักเรียนออกไม่สำเร็จ${errorDetail(e)}`);
     }
   }
 

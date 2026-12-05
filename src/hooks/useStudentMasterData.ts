@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getGenders, getGradeLevels, getPrefixes, toGradeLevelOptions } from "../api/masterDataApi";
-import type { Option } from "./useTeacherOptions";
+import type { Option } from "../types/option";
 
 export interface PrefixOption extends Option {
   genderId: number;

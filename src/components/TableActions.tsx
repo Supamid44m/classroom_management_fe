@@ -37,7 +37,7 @@ export default function TableActions({
         onConfirm={handleDelete}
       >
         <Button size="small" danger>
-          นำออก
+          ลบ
         </Button>
       </Popconfirm>
     </Space>

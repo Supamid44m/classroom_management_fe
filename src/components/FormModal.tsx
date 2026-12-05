@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { Form, Modal, message } from "antd";
-import { isAxiosError } from "axios";
+import { errorDetail } from "../utils/errorDetail";
 
 interface Props<V> {
   title: string;
@@ -39,8 +39,7 @@ export default function FormModal<V extends object>({
       onClose();
     } catch (e) {
       console.error("Submit failed:", e);
-      const detail = isAxiosError(e) ? e.response?.data?.message : undefined;
-      message.error(`บันทึกข้อมูลไม่สำเร็จ${detail ? `: ${[detail].flat().join(", ")}` : ""}`);
+      message.error(`บันทึกข้อมูลไม่สำเร็จ${errorDetail(e)}`);
     } finally {
       setSaving(false);
     }

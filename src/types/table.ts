@@ -8,4 +8,6 @@ export interface TableQuery {
   filters?: Record<string, unknown>;
 }
 
+export type TableSort = Pick<TableQuery, "sortBy" | "order">;
+
 export type TableFetcher<T> = (query: TableQuery) => Promise<PaginatedResponse<T>>;

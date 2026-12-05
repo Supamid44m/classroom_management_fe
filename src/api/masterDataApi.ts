@@ -6,11 +6,6 @@ export async function getTeachers() {
   return res.data;
 }
 
-export async function getStudents() {
-  const res = await axiosInstance.get<PersonItem[]>("/master-data/students");
-  return res.data;
-}
-
 export async function getGradeLevels() {
   const res = await axiosInstance.get<GradeLevel[]>("/master-data/grade-levels");
   return res.data;

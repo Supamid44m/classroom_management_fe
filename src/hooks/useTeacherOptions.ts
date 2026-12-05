@@ -1,10 +1,6 @@
 import { useEffect, useState } from "react";
 import { getTeachers, toSelectOptions } from "../api/masterDataApi";
-
-export interface Option {
-  value: number;
-  label: string;
-}
+import type { Option } from "../types/option";
 
 /** โหลดรายชื่อครูจาก master data ตอน component mount */
 export default function useTeacherOptions() {

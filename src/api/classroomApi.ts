@@ -2,11 +2,7 @@ import axiosInstance from "./axiosInstance";
 import type { Classroom, ClassroomStudents } from "../types/classroom";
 import type { PersonItem } from "../types/masterdata";
 import type { PaginatedResponse } from "../types/pagination";
-
-export interface ClassroomSort {
-  sortBy?: string;
-  order?: "asc" | "desc";
-}
+import type { TableSort } from "../types/table";
 
 export interface ClassroomFilter {
   roomNumber?: number;
@@ -18,7 +14,7 @@ export interface ClassroomFilter {
 export async function getClassrooms(
   page: number,
   limit: number,
-  options: ClassroomSort & ClassroomFilter = {},
+  options: TableSort & ClassroomFilter = {},
 ) {
   const res = await axiosInstance.get<PaginatedResponse<Classroom>>("/classroom", {
     params: { page, limit, ...options },
