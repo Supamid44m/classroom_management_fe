@@ -1,5 +1,5 @@
 import axiosInstance from "./axiosInstance";
-import type { Student } from "../types/studenet";
+import type { Student } from "../types/student";
 import type { PaginatedResponse } from "../types/pagination";
 
 export interface StudentFilter {

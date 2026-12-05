@@ -1,4 +1,4 @@
-export interface MasterDataItem {
+export interface PersonItem {
   id: number;
   prefixName: string;
   firstName: string;

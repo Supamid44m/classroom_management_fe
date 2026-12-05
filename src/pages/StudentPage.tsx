@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Button, Flex, Typography } from "antd";
 import dayjs from "dayjs";
-import type { Student } from "../types/studenet";
+import type { Student } from "../types/student";
 import { getStudentColumns } from "../data/component/table/studentTable";
 import { createStudent, deleteStudent, getStudents, updateStudent } from "../api/studentApi";
 import type { StudentFilter } from "../api/studentApi";

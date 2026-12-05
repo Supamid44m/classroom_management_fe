@@ -1,6 +1,6 @@
 import axiosInstance from "./axiosInstance";
 import type { Classroom, ClassroomStudents } from "../types/classroom";
-import type { MasterDataItem } from "../types/masterdata";
+import type { PersonItem } from "../types/masterdata";
 import type { PaginatedResponse } from "../types/pagination";
 
 export interface ClassroomSort {
@@ -57,7 +57,7 @@ export async function getClassroomStudents(classroomId: number) {
 
 /** นักเรียนที่เพิ่มเข้าห้องนี้ได้: ระดับชั้นตรงกับห้อง และยังไม่มีห้องในปีการศึกษานั้น */
 export async function getAvailableStudents(classroomId: number) {
-  const res = await axiosInstance.get<MasterDataItem[]>(`/classroom/${classroomId}/available-students`);
+  const res = await axiosInstance.get<PersonItem[]>(`/classroom/${classroomId}/available-students`);
   return res.data;
 }
 

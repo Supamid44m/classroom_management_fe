@@ -1,5 +1,5 @@
 import type { ColumnsType } from "antd/es/table";
-import type { Student } from "../../../types/studenet";
+import type { Student } from "../../../types/student";
 import TableActions from "../../../components/TableActions";
 
 const sortable: Pick<ColumnsType<Student>[number], "sorter" | "sortDirections"> = {

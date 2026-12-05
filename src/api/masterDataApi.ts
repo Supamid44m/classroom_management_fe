@@ -1,13 +1,13 @@
 import axiosInstance from "./axiosInstance";
-import type { Gender, GradeLevel, MasterDataItem, Prefix } from "../types/masterdata";
+import type { Gender, GradeLevel, PersonItem, Prefix } from "../types/masterdata";
 
 export async function getTeachers() {
-  const res = await axiosInstance.get<MasterDataItem[]>("/master-data/teachers");
+  const res = await axiosInstance.get<PersonItem[]>("/master-data/teachers");
   return res.data;
 }
 
 export async function getStudents() {
-  const res = await axiosInstance.get<MasterDataItem[]>("/master-data/students");
+  const res = await axiosInstance.get<PersonItem[]>("/master-data/students");
   return res.data;
 }
 
@@ -30,7 +30,7 @@ export function toGradeLevelOptions(items: GradeLevel[]) {
   return items.map((i) => ({ value: i.id, label: i.fullName }));
 }
 
-export function toSelectOptions(items: MasterDataItem[]) {
+export function toSelectOptions(items: PersonItem[]) {
   return items.map((i) => ({
     value: i.id,
     label: `${i.prefixName} ${i.firstName} ${i.lastName}`.trim(),
