@@ -3,5 +3,6 @@ export interface Classroom {
   roomNumber: number;
   roomName: string;
   academicYear: string;
-  homeroomTeacher: string;
+  gradeLevelId: number;
+  homeroomTeacher: { id: number; name: string } | null;
 }

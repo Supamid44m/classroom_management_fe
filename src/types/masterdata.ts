@@ -4,3 +4,10 @@ export interface MasterDataItem {
   firstName: string;
   lastName: string;
 }
+
+export interface GradeLevel {
+  id: number;
+  code: string;
+  name: string;
+  fullName: string;
+}

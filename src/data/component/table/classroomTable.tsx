@@ -4,6 +4,7 @@ import TableActions from "../../../components/TableActions";
 
 interface Options {
   onDelete: (record: Classroom) => Promise<void> | void;
+  onEdit: (record: Classroom) => void;
 }
 
 const sortable: Pick<ColumnsType<Classroom>[number], "sorter" | "sortDirections"> = {
@@ -11,12 +12,17 @@ const sortable: Pick<ColumnsType<Classroom>[number], "sorter" | "sortDirections"
   sortDirections: ["ascend", "descend"],
 };
 
-export function getClassroomColumns({ onDelete }: Options): ColumnsType<Classroom> {
+export function getClassroomColumns({ onDelete, onEdit }: Options): ColumnsType<Classroom> {
   return [
     { title: "หมายเลขห้องเรียน", dataIndex: "roomNumber", ...sortable },
     { title: "ห้องเรียน", dataIndex: "roomName", ...sortable },
     { title: "ปีการศึกษา", dataIndex: "academicYear", ...sortable },
-    { title: "ครูประจำชั้น", dataIndex: "homeroomTeacher", ...sortable },
+    {
+      title: "ครูประจำชั้น",
+      key: "homeroomTeacher",
+      render: (_, record) => record.homeroomTeacher?.name ?? "-",
+      ...sortable,
+    },
     {
       title: "Action",
       key: "operation",
@@ -26,6 +32,7 @@ export function getClassroomColumns({ onDelete }: Options): ColumnsType<Classroo
         <TableActions
           deleteDescription={`ต้องการลบห้อง ${record.roomName} ใช่หรือไม่?`}
           onDelete={() => onDelete(record)}
+          onEdit={() => onEdit(record)}
         />
       ),
     },

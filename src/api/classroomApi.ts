@@ -17,3 +17,23 @@ export async function getClassrooms(page: number, limit: number, sort: Classroom
 export async function deleteClassroom(id: number) {
   await axiosInstance.delete(`/classroom/${id}`);
 }
+
+export interface CreateClassroomPayload {
+  roomNo: number;
+  roomName: string;
+  academicYear: string;
+  gradeLevelId: number;
+  homeroomTeacherId: number;
+}
+
+export type UpdateClassroomPayload = Partial<CreateClassroomPayload>;
+
+export async function createClassroom(payload: CreateClassroomPayload) {
+  const res = await axiosInstance.post<Classroom>("/classroom", payload);
+  return res.data;
+}
+
+export async function updateClassroom(id: number, payload: UpdateClassroomPayload) {
+  const res = await axiosInstance.patch<Classroom>(`/classroom/${id}`, payload);
+  return res.data;
+}

@@ -86,8 +86,8 @@ export default function ServerTable<T extends object>({
           setQuery((q) => ({
             page: 1,
             limit: q.limit,
-            ...(s.order && s.field
-              ? { sortBy: String(s.field), order: s.order === "ascend" ? ("asc" as const) : ("desc" as const) }
+            ...(s.order && (s.columnKey ?? s.field)
+              ? { sortBy: String(s.columnKey ?? s.field), order: s.order === "ascend" ? ("asc" as const) : ("desc" as const) }
               : {}),
           }));
         }}
