@@ -25,6 +25,9 @@ export default function TableActions({
 
   return (
     <Space>
+      <Button size="small" onClick={onEdit}>
+        แก้ไข
+      </Button>
       <Popconfirm
         title={deleteTitle}
         description={deleteDescription}
@@ -33,9 +36,6 @@ export default function TableActions({
         okButtonProps={{ danger: true }}
         onConfirm={handleDelete}
       >
-        <Button size="small" onClick={onEdit}>
-          แก้ไข
-        </Button>
         <Button size="small" danger>
           นำออก
         </Button>
