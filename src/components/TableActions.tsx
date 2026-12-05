@@ -33,13 +33,13 @@ export default function TableActions({
         okButtonProps={{ danger: true }}
         onConfirm={handleDelete}
       >
+        <Button size="small" onClick={onEdit}>
+          แก้ไข
+        </Button>
         <Button size="small" danger>
           นำออก
         </Button>
       </Popconfirm>
-      <Button size="small" onClick={onEdit}>
-        แก้ไข
-      </Button>
     </Space>
   );
 }
