@@ -11,3 +11,14 @@ export interface GradeLevel {
   name: string;
   fullName: string;
 }
+
+export interface Gender {
+  id: number;
+  name: string;
+}
+
+export interface Prefix {
+  id: number;
+  name: string;
+  genderId: number;
+}

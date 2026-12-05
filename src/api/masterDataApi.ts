@@ -1,5 +1,5 @@
 import axiosInstance from "./axiosInstance";
-import type { GradeLevel, MasterDataItem } from "../types/masterdata";
+import type { Gender, GradeLevel, MasterDataItem, Prefix } from "../types/masterdata";
 
 export async function getTeachers() {
   const res = await axiosInstance.get<MasterDataItem[]>("/master-data/teachers");
@@ -13,6 +13,16 @@ export async function getStudents() {
 
 export async function getGradeLevels() {
   const res = await axiosInstance.get<GradeLevel[]>("/master-data/grade-levels");
+  return res.data;
+}
+
+export async function getGenders() {
+  const res = await axiosInstance.get<Gender[]>("/master-data/genders");
+  return res.data;
+}
+
+export async function getPrefixes() {
+  const res = await axiosInstance.get<Prefix[]>("/master-data/prefixes");
   return res.data;
 }
 
