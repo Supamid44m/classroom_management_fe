@@ -1,10 +1,12 @@
 import type { ColumnsType } from "antd/es/table";
 import type { Classroom } from "../../../types/classroom";
+import { Button } from "antd";
 import TableActions from "../../../components/TableActions";
 
 interface Options {
   onDelete: (record: Classroom) => Promise<void> | void;
   onEdit: (record: Classroom) => void;
+  onViewStudents: (record: Classroom) => void;
 }
 
 const sortable: Pick<ColumnsType<Classroom>[number], "sorter" | "sortDirections"> = {
@@ -12,7 +14,7 @@ const sortable: Pick<ColumnsType<Classroom>[number], "sorter" | "sortDirections"
   sortDirections: ["ascend", "descend"],
 };
 
-export function getClassroomColumns({ onDelete, onEdit }: Options): ColumnsType<Classroom> {
+export function getClassroomColumns({ onDelete, onEdit, onViewStudents }: Options): ColumnsType<Classroom> {
   return [
     { title: "หมายเลขห้องเรียน", dataIndex: "roomNumber", ...sortable },
     { title: "ห้องเรียน", dataIndex: "roomName", ...sortable },
@@ -22,6 +24,16 @@ export function getClassroomColumns({ onDelete, onEdit }: Options): ColumnsType<
       key: "homeroomTeacher",
       render: (_, record) => record.homeroomTeacher?.name ?? "-",
       ...sortable,
+    },
+    {
+      title: "นักเรียน",
+      key: "students",
+      width: 120,
+      render: (_, record) => (
+        <Button size="small" onClick={() => onViewStudents(record)}>
+          ดูนักเรียน
+        </Button>
+      ),
     },
     {
       title: "Action",

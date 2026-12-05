@@ -1,5 +1,6 @@
 import axiosInstance from "./axiosInstance";
-import type { Classroom } from "../types/classroom";
+import type { Classroom, ClassroomStudents } from "../types/classroom";
+import type { MasterDataItem } from "../types/masterdata";
 import type { PaginatedResponse } from "../types/pagination";
 
 export interface ClassroomSort {
@@ -36,4 +37,23 @@ export async function createClassroom(payload: CreateClassroomPayload) {
 export async function updateClassroom(id: number, payload: UpdateClassroomPayload) {
   const res = await axiosInstance.patch<Classroom>(`/classroom/${id}`, payload);
   return res.data;
+}
+
+export async function getClassroomStudents(classroomId: number) {
+  const res = await axiosInstance.get<ClassroomStudents>(`/classroom/${classroomId}/student`);
+  return res.data;
+}
+
+/** นักเรียนที่เพิ่มเข้าห้องนี้ได้: ระดับชั้นตรงกับห้อง และยังไม่มีห้องในปีการศึกษานั้น */
+export async function getAvailableStudents(classroomId: number) {
+  const res = await axiosInstance.get<MasterDataItem[]>(`/classroom/${classroomId}/available-students`);
+  return res.data;
+}
+
+export async function addStudentToClassroom(classroomId: number, studentId: number) {
+  await axiosInstance.post(`/classroom/${classroomId}/add-student`, { studentId });
+}
+
+export async function removeStudentFromClassroom(classroomId: number, studentId: number) {
+  await axiosInstance.post(`/classroom/${classroomId}/remove-student`, { studentId });
 }

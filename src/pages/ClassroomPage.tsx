@@ -5,6 +5,7 @@ import { getClassroomColumns } from "../data/component/table/classroomTable";
 import { createClassroom, deleteClassroom, getClassrooms, updateClassroom } from "../api/classroomApi";
 import ServerTable from "../components/ServerTable";
 import FormModal from "../components/FormModal";
+import ClassroomStudentsModal from "../components/ClassroomStudentsModal";
 import ClassroomFormFields from "../components/forms/ClassroomFormFields";
 import type { ClassroomFormValues } from "../components/forms/ClassroomFormFields";
 
@@ -12,6 +13,7 @@ export default function ClassroomPage() {
   const [reloadToken, setReloadToken] = useState(0);
   // undefined = ปิด, "create" = เพิ่มใหม่, Classroom = แก้ไขแถวนั้น
   const [modal, setModal] = useState<"create" | Classroom>();
+  const [viewing, setViewing] = useState<Classroom | null>(null);
   const editing = modal && modal !== "create" ? modal : null;
 
   const columns = useMemo(
@@ -22,6 +24,7 @@ export default function ClassroomPage() {
           setReloadToken((t) => t + 1);
         },
         onEdit: setModal,
+        onViewStudents: setViewing,
       }),
     [],
   );
@@ -66,6 +69,7 @@ export default function ClassroomPage() {
       >
         <ClassroomFormFields />
       </FormModal>
+      <ClassroomStudentsModal classroom={viewing} onClose={() => setViewing(null)} />
     </>
   );
 }

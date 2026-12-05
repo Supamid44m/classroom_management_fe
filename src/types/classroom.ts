@@ -6,3 +6,8 @@ export interface Classroom {
   gradeLevelId: number;
   homeroomTeacher: { id: number; name: string } | null;
 }
+
+export interface ClassroomStudents {
+  classroomId: number;
+  students: { id: number; name: string }[];
+}
