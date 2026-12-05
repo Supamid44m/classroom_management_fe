@@ -1,75 +1,82 @@
-# React + TypeScript + Vite
+# Classroom Management (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web app for managing classrooms and students. Built with React 19, TypeScript, Vite and Ant Design.
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Node.js 22** (pinned in [.nvmrc](.nvmrc); Vite 8 requires Node >= 20.19 or >= 22.12)
+- npm (bundled with Node)
+- A backend API running at `http://localhost:3000` (default)
 
-## React Compiler
+### Set up Node with nvm
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+nvm install   # installs the version from .nvmrc
+nvm use       # switches to that version
+node -v       # should print v22.x
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Installation
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+git clone <repo-url>
+cd classroom_management_fe
+npm ci        # or: npm install
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Environment
 
+Copy the example file and adjust the values:
+
+```bash
+cp .env.example .env
+```
+
+| Variable | Description | Default |
+| --- | --- | --- |
+| `VITE_BACKEND_URL` | Base URL of the backend API | `http://localhost:3000` |
+
+> The code reads `VITE_BACKEND_URL` (Vite only exposes variables prefixed with `VITE_`). If unset, it falls back to `http://localhost:3000`.
+
+## Running
+
+### Development
+
+```bash
+npm run dev
+```
+
+Open http://localhost:5173. The dev server proxies `/v1` to `http://localhost:3000`.
+
+### Build and preview
+
+```bash
+npm run build     # type-checks, then builds to dist/
+npm run preview   # serves the production build locally
+```
+
+### Lint
+
+```bash
+npm run lint
+```
+
+## Docker
+
+```bash
+docker build -t classroom-fe --build-arg VITE_BACKEND_URL=http://localhost:3000 .
+docker run -p 8080:80 classroom-fe
+```
+
+Open http://localhost:8080. `VITE_BACKEND_URL` is inlined at build time, so pass it with `--build-arg`.
+
+## Project Structure
+
+```
+src/
+├── api/         # axios instance and classroom / student / master data APIs
+├── components/  # shared components (table, forms, modals, sidebar)
+├── hooks/       # custom hooks
+├── pages/       # ClassroomPage, StudentPage
+└── types/       # TypeScript types
 ```
