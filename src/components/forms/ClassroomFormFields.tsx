@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { Form, Input, InputNumber, Select } from "antd";
+import { DatePicker, Form, Input, InputNumber, Select } from "antd";
+import dayjs from "dayjs";
+import { beYearToDayjs, buddhistDatePickerLocale } from "../../utils/buddhistLocale";
 import { getGradeLevels, getTeachers, toGradeLevelOptions, toSelectOptions } from "../../api/masterDataApi";
 import type { Option } from "../../types/option";
 
@@ -41,8 +43,19 @@ export default function ClassroomFormFields() {
       <Form.Item name="roomName" label="ห้องเรียน" rules={required}>
         <Input />
       </Form.Item>
-      <Form.Item name="academicYear" label="ปีการศึกษา" rules={required}>
-        <Input />
+      <Form.Item
+        name="academicYear"
+        label="ปีการศึกษา"
+        rules={required}
+        getValueProps={(v?: string) => ({ value: beYearToDayjs(v) })}
+        normalize={(v?: dayjs.Dayjs | null) => v?.format("BBBB")}
+      >
+        <DatePicker
+          picker="year"
+          locale={buddhistDatePickerLocale}
+          style={{ width: "100%" }}
+          disabledDate={(current) => current.isAfter(dayjs(), "day")}
+        />
       </Form.Item>
       <Form.Item name="gradeLevelId" label="ระดับชั้น" rules={required}>
         <Select showSearch optionFilterProp="label" options={gradeLevels} loading={loading} />

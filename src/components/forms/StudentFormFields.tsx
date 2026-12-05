@@ -1,5 +1,6 @@
 import { Form, DatePicker, Input, Select } from "antd";
-import type { Dayjs } from "dayjs";
+import dayjs, { type Dayjs } from "dayjs";
+import { buddhistDatePickerLocale } from "../../utils/buddhistLocale";
 import useStudentMasterData from "../../hooks/useStudentMasterData";
 
 export interface StudentFormValues {
@@ -19,11 +20,17 @@ export default function StudentFormFields() {
   const form = Form.useFormInstance<StudentFormValues>();
   const genderId = Form.useWatch("genderId", form);
 
-  const prefixOptions = genderId ? prefixes.filter((p) => p.genderId === genderId) : prefixes;
+  const prefixOptions = genderId
+    ? prefixes.filter((p) => p.genderId === genderId)
+    : prefixes;
 
   return (
     <>
-      <Form.Item name="studentCode" label="เลขประจำตัวนักเรียน" rules={required}>
+      <Form.Item
+        name="studentCode"
+        label="เลขประจำตัวนักเรียน"
+        rules={required}
+      >
         <Input />
       </Form.Item>
       <Form.Item name="genderId" label="เพศ" rules={required}>
@@ -42,8 +49,17 @@ export default function StudentFormFields() {
       <Form.Item name="lastName" label="นามสกุล" rules={required}>
         <Input />
       </Form.Item>
-      <Form.Item name="birthDate" label="วันเกิด" rules={required}>
-        <DatePicker style={{ width: "100%" }} format="DD/MM/YYYY" />
+      <Form.Item
+        name="birthDate"
+        label="วันเกิด"
+        rules={required}
+      >
+        <DatePicker
+          style={{ width: "100%" }}
+          locale={buddhistDatePickerLocale}
+          format="DD/MM/BBBB"
+          disabledDate={(current) => current.isAfter(dayjs(), "day")}
+        />
       </Form.Item>
       <Form.Item name="gradeLevelId" label="ระดับชั้น" rules={required}>
         <Select options={gradeLevels} loading={loading} />
