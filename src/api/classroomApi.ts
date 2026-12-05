@@ -8,9 +8,20 @@ export interface ClassroomSort {
   order?: "asc" | "desc";
 }
 
-export async function getClassrooms(page: number, limit: number, sort: ClassroomSort = {}) {
+export interface ClassroomFilter {
+  roomNumber?: number;
+  roomName?: string;
+  /** id ของครูประจำชั้น */
+  homeroomTeacher?: number;
+}
+
+export async function getClassrooms(
+  page: number,
+  limit: number,
+  options: ClassroomSort & ClassroomFilter = {},
+) {
   const res = await axiosInstance.get<PaginatedResponse<Classroom>>("/classroom", {
-    params: { page, limit, ...sort },
+    params: { page, limit, ...options },
   });
   return res.data;
 }

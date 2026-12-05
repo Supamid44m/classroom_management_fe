@@ -11,6 +11,8 @@ interface Props<T> extends Omit<TableProps<T>, "dataSource" | "loading" | "pagin
   defaultPageSize?: number;
   /** เปลี่ยนค่านี้เพื่อสั่งโหลดข้อมูลใหม่ */
   reloadToken?: number;
+  /** เงื่อนไขค้นหา — ส่งเป็น state ที่ reference คงที่; เปลี่ยนแล้วกลับไปหน้า 1 */
+  filters?: Record<string, unknown>;
 }
 
 interface Result<T> {
@@ -26,12 +28,20 @@ export default function ServerTable<T extends object>({
   unit = "รายการ",
   defaultPageSize = 10,
   reloadToken = 0,
+  filters,
   ...tableProps
 }: Props<T>) {
   const [query, setQuery] = useState<TableQuery>({ page: 1, limit: defaultPageSize });
   const [result, setResult] = useState<Result<T> | null>(null);
 
-  const key = JSON.stringify([query, reloadToken]);
+  // filters เปลี่ยน -> กลับไปหน้า 1 (ปรับ state ระหว่าง render ตามแนวทางของ React)
+  const [prevFilters, setPrevFilters] = useState(filters);
+  if (filters !== prevFilters) {
+    setPrevFilters(filters);
+    setQuery((q) => ({ ...q, page: 1 }));
+  }
+
+  const key = JSON.stringify([query, filters, reloadToken]);
   const loading = result?.key !== key;
 
   useEffect(() => {
@@ -39,7 +49,7 @@ export default function ServerTable<T extends object>({
 
     async function load() {
       try {
-        const res = await fetcher(query);
+        const res = await fetcher({ ...query, filters });
         if (cancelled) return;
         
         // ลบแถวสุดท้ายของหน้า -> ย้อนไปหน้าสุดท้ายที่ยังมีข้อมูล
