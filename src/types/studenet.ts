@@ -1,4 +1,5 @@
 export interface Student {
+  id: number;
   studentCode: string;
   prefix: string;
   firstName: string;
