@@ -1,17 +1,17 @@
 import { Menu } from "antd";
+import { useLocation, useNavigate } from "react-router-dom";
 import { sidebarMenuItems } from "../data/component/sidebarMenu";
 
-interface Props {
-  selectedKey: string;
-  onSelect: (key: string) => void;
-}
+export default function Sidebar() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const selectedKey = pathname === "/" ? "classrooms" : pathname.split("/")[1];
 
-export default function Sidebar({ selectedKey, onSelect }: Props) {
   return (
     <Menu
       mode="inline"
       selectedKeys={[selectedKey]}
-      onClick={({ key }) => onSelect(key)}
+      onClick={({ key }) => navigate(`/${key}`)}
       items={sidebarMenuItems}
       style={{ height: "100%" }}
     />
